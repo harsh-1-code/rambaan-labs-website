@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RamBaan Labs — Research · Innovation · Futuristic Solutions</title>
+  <meta name="description" content="RamBaan Labs is a research tech lab building futuristic solutions. Founded by Harsh Kumar." />
+  <link rel="icon" href="assets/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Space+Grotesk:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Three.js (pinned). Loaded as an ES module through an import map. -->
+  <script type="importmap">
+    { "imports": { "three": "./vendor/three.module.js" } }
+  </script>
+</head>
+<body>
+
+  <!-- WebGL background -->
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- INTRO -->
+  <div id="intro" class="intro">
+    <canvas id="intro3d" class="intro-canvas" aria-hidden="true"></canvas>
+    <div class="intro-controls">
+      <button class="icon-btn js-theme" type="button" aria-pressed="false" title="Day / Night" aria-label="Toggle day or night mode" data-hover>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="icon-btn js-sound" type="button" aria-pressed="true" title="Sound on/off" aria-label="Toggle sound" data-hover>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+        <svg class="i-mute" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
+      </button>
+    </div>
+    <div class="intro-inner">
+      <img id="intro-logo" class="intro-logo" src="assets/logo.png" alt="RamBaan Labs logo" />
+      <p class="intro-line">RamBaan Labs</p>
+      <div class="intro-bar"><span></span></div>
+      <button id="enter" class="btn btn-primary" type="button" disabled>Initialize</button>
+    </div>
+    <div class="letterbox top" aria-hidden="true"></div>
+    <div class="letterbox bottom" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="vignette" aria-hidden="true"></div>
+    <button id="skip" class="skip-btn" type="button" data-hover>Skip intro</button>
+    <div class="reveal-text" aria-live="polite">
+      <h2>RamBaan Labs</h2>
+      <p class="rt-sub">TECH | RESEARCH</p>
+      <p class="rt-tag">Innovation Beyond Imagination.</p>
+    </div>
+    <div class="flash" aria-hidden="true"></div>
+  </div>
+
+  <!-- NAV -->
+  <header class="nav">
+    <a href="#top" class="brand" data-hover>
+      <img src="assets/logo.png" alt="" />
+      <span>RamBaan<b>Labs</b></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#about" data-hover>About</a>
+      <a href="#labs" data-hover>Labs</a>
+      <a href="#founder" data-hover>Founder</a>
+      <a href="#connect" data-hover>Connect</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn js-theme" type="button" aria-pressed="false" title="Dark / light" aria-label="Toggle dark or light theme" data-hover>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+      <button class="icon-btn js-sound" type="button" aria-pressed="true" title="Sound on/off" aria-label="Toggle sound" data-hover>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>
+        <svg class="i-mute" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>
+      </button>
+      <a href="#connect" class="btn btn-small" data-hover>Contact</a>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO -->
+    <section class="hero">
+      <p class="eyebrow reveal">// Research &amp; Innovation Lab</p>
+      <h1 class="glitch reveal" data-text="RamBaan Labs">RamBaan Labs</h1>
+      <p class="tagline reveal"><span id="typed"></span><span class="caret">_</span></p>
+      <p class="lead reveal">
+        We are a research tech lab building futuristic solutions — from first idea,
+        to working prototype, to systems people actually use.
+      </p>
+      <div class="cta reveal">
+        <a href="#labs" class="btn btn-primary" data-hover>Explore the Labs</a>
+        <a href="#connect" class="btn" data-hover>Work with us</a>
+      </div>
+      <div class="scroll-hint" aria-hidden="true"><span></span></div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee" aria-hidden="true">
+      <div class="track">
+        <span>RESEARCH</span><i>◆</i><span>INNOVATION</span><i>◆</i><span>PROTOTYPES</span><i>◆</i><span>FUTURISTIC SOLUTIONS</span><i>◆</i>
+        <span>RESEARCH</span><i>◆</i><span>INNOVATION</span><i>◆</i><span>PROTOTYPES</span><i>◆</i><span>FUTURISTIC SOLUTIONS</span><i>◆</i>
+      </div>
+    </div>
+
+    <!-- ABOUT -->
+    <section id="about" class="section">
+      <div class="section-head reveal">
+        <span class="kicker">01 — About</span>
+        <h2>Built at the edge of<br /><em>what comes next.</em></h2>
+      </div>
+      <div class="about-grid">
+        <p class="reveal">
+          RamBaan Labs is a research and innovation lab. We study hard problems,
+          test ideas fast, and turn the ones that work into futuristic products and solutions.
+        </p>
+        <p class="reveal">
+          Our name carries two things: the bow, for precision and direction, and the
+          circuit-lined R, for the technology we build. Every project starts with research
+          and ends with something real.
+        </p>
+      </div>
+    </section>
+
+    <!-- LABS -->
+    <section id="labs" class="section">
+      <div class="section-head reveal">
+        <span class="kicker">02 — Labs</span>
+        <h2>What we do</h2>
+      </div>
+      <div class="cards">
+        <article class="card reveal" data-hover>
+          <span class="num">01</span>
+          <h3>Research</h3>
+          <p>Open questions turned into testable hypotheses, with clear notes on what was verified and what is still open.</p>
+        </article>
+        <article class="card reveal" data-hover>
+          <span class="num">02</span>
+          <h3>Innovation</h3>
+          <p>Rapid prototypes that prove an idea in days, not months. Build, measure, learn, repeat.</p>
+        </article>
+        <article class="card reveal" data-hover>
+          <span class="num">03</span>
+          <h3>Solutions</h3>
+          <p>Futuristic products and systems designed for the people who will use them, from interface to infrastructure.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- FOUNDER -->
+    <section id="founder" class="section founder">
+      <div class="section-head reveal">
+        <span class="kicker">03 — Founder</span>
+        <h2>The person behind the lab</h2>
+      </div>
+      <div class="founder-card reveal" data-hover>
+        <div class="monogram" aria-hidden="true"><span>HK</span></div>
+        <div>
+          <h3>Harsh Kumar</h3>
+          <p class="role">Founder, RamBaan Labs</p>
+          <p class="bio">Leads research and innovation at RamBaan Labs, guiding the lab's direction from early research to shipped solutions.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONNECT -->
+    <section id="connect" class="section connect">
+      <div class="section-head reveal">
+        <span class="kicker">04 — Connect</span>
+        <h2>Follow the signal</h2>
+      </div>
+      <div class="socials reveal">
+        <!-- TODO: replace each href with your real profile link -->
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener" data-hover>Instagram</a>
+        <a href="https://www.youtube.com/" target="_blank" rel="noopener" data-hover>YouTube</a>
+        <a href="https://www.linkedin.com/" target="_blank" rel="noopener" data-hover>LinkedIn</a>
+        <a href="https://x.com/" target="_blank" rel="noopener" data-hover>X</a>
+        <a href="https://github.com/" target="_blank" rel="noopener" data-hover>GitHub</a>
+        <a href="mailto:hello@example.com" data-hover>Email</a>
+      </div>
+      <p class="reveal small">Collaborations, research partnerships and new ideas welcome.</p>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="brand">
+      <img src="assets/logo.png" alt="" />
+      <span>RamBaan<b>Labs</b></span>
+    </div>
+    <p>© 2026 RamBaan Labs · Research · Innovation · Futuristic Solutions</p>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
