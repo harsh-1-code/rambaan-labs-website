@@ -772,6 +772,20 @@ addEventListener('keydown', (e) => {
   if (e.key === 'Enter' && !introRunning && !enterBtn.disabled) startIntro();
 });
 
+// In-page links (nav, buttons): scroll to the section, clear the intro if it is still running
+document.querySelectorAll('a[href^="#"]').forEach((link) => {
+  link.addEventListener('click', (e) => {
+    const id = link.getAttribute('href').slice(1);
+    const target = id && document.getElementById(id);
+    if (!target) return;
+    e.preventDefault();
+    if (!introDone) skipIntro();
+    document.body.classList.remove('locked');
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    history.replaceState(null, '', '#' + id);
+  });
+});
+
 /* ============ TYPED TAGLINE ============ */
 const phrases = ['RESEARCH.', 'INNOVATION.', 'FUTURISTIC SOLUTIONS.'];
 const typedEl = $('#typed');
